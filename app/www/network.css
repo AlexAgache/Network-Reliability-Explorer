@@ -1,0 +1,47 @@
+#network_view {margin:0 0 15px;min-width:0}
+#network_view .shiny-input-container {margin:0;min-width:0}
+#network_view .checkbox {margin:0}
+#network_view .checkbox input {accent-color:var(--accent)}
+#network_view > .shiny-input-container .checkbox label {font-weight:600;color:var(--accent)}
+#network_view .net-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:10px;margin:10px 0}
+#network_view .net-options > :has(> .shiny-input-container) {min-width:0}
+#network_view .net-options .form-control {font-size:14px}
+#network_view #fit_network {margin:10px 0 4px;white-space:normal}
+#network_view .net-status {font-size:14px;color:var(--muted);padding:11px 14px;background:#f2f8f9;border-left:3px solid #19748c;margin:12px 0 6px;overflow-wrap:anywhere}
+#network_view .net-status > strong {color:var(--ink)}
+#network_view .net-value {display:flex;align-items:baseline;gap:3px 12px;flex-wrap:wrap;margin:3px 0}
+#network_view .net-value strong {font-size:18px}
+#network_view .net-key table :is(th,td) {text-align:left;overflow-wrap:anywhere;white-space:normal}
+#network_view .net-key table :is(th,td):last-child {text-align:right}
+#network_view .net-key tbody th {padding-left:6px;color:var(--ink)}
+#network_view .net-key thead {background:white}
+#network_plot {height:auto!important;aspect-ratio:1.32;width:100%;min-height:340px;max-height:665px}
+#network_plot > img {display:block}
+#network_items {margin:0 0 14px}
+#network_view :is(#network_plot,#network_readout).recalculating {visibility:hidden}
+.shiny-busy #fit_network {pointer-events:none;opacity:.65}
+@media (max-width:820px) {
+  #network_view .net-options .form-control {font-size:16px}
+  #network_plot {aspect-ratio:1.04}
+}
+@media (max-width:490px) {
+  #network_view .net-status {padding:8px 10px}
+  #network_plot {aspect-ratio:.86}
+}
+#overview_box {margin:0 0 16px}
+#overview_box > summary {font-weight:600;color:var(--accent)}
+#overview_box .overview-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;margin:12px 0}
+#overview_box .form-control {font-size:14px}
+#overview_box .shiny-input-container {margin:0}
+#overview_box .overview-scroll,#overview_box .overview-table {overflow:auto}
+#overview_plot {height:auto!important; aspect-ratio:11.6/6.8;min-width:680px}
+#overview_plot img {display:block}
+#overview_box .overview-table {max-height:380px}
+#overview_box .overview-counts table {width:100%;margin:8px 0;font-size:14px}
+#overview_box .overview-counts :is(td,th) {text-align:right;padding:3px 7px}
+#overview_box .overview-counts th:first-child {text-align:left}
+#overview_box .overview-line {color:var(--ink);font-weight:600;font-size:15px;line-height:1.55}
+#overview_box .overview-table thead {position:sticky;top:0;background:#fff}
+#overview_box .overview-syntax pre {white-space:pre;overflow:auto;max-height:370px}
+#overview_results.overview-waiting {visibility:hidden;pointer-events:none}
+#overview_progress:not([hidden]) {padding:8px 0;color:var(--ink);font-weight:600}

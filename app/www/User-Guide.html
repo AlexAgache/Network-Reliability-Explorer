@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Reliability Explorer 1.0.0 | User Guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:10px 24px 60px;max-width:860px;color:#142d40;font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}h1,h2,h3{line-height:1.24;color:#004e67;margin:1.55em 0 .45em}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);margin-top:.7em}h2{border-top:1px solid #bfd4dc;padding-top:.75em;font-size:1.52em}h3{font-size:1.17em}a{color:#005a79;text-underline-offset:.18em}a,code{overflow-wrap:anywhere}nav{background:#edf5f7;padding:.7em 1em;color:#005973}summary{cursor:pointer;font-weight:bold}nav li{margin:.4em 0}main{overflow-wrap:break-word}
+table{width:100%;border-collapse:collapse;font-size:.95em}th,td{border-bottom:1px solid #c5d6dd;text-align:left;vertical-align:top;padding:.5em;min-width:6em}th{background:#eff5f8}.scroll,pre{overflow-x:auto}li{margin-bottom:.55em}pre{background:#eff5f8;padding:.9em}a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:2px solid #a93e03;outline-offset:2px}
+@media(max-width:520px){body{padding:10px 16px;font-size:16px}}@media print{body{padding:0;font-size:11pt}nav{display:none}h2,h3{break-after:avoid}.scroll{overflow:visible}tr{break-inside:avoid}}
+</style></head><body><main>
+<h1 id="network-reliability-explorer">Network Reliability Explorer</h1><nav aria-label="Contents"><details><summary>Contents</summary><ol><li><a href="#how-does-reliability-affect-a-partial-correlation">How does reliability affect a partial correlation?</a></li><li><a href="#reading-the-curve">Reading the curve</a></li><li><a href="#what-does-a-small-margin-mean">What does a small margin mean?</a></li><li><a href="#which-edges-reach-the-magnitude-threshold">Which edges reach the magnitude threshold?</a></li><li><a href="#specifying-a-reliability-range-for-each-item">Specifying a reliability range for each item</a></li><li><a href="#which-reliability-values-are-compatible">Which reliability values are compatible?</a></li><li><a href="#reading-the-network-table">Reading the network table</a></li><li><a href="#what-does-an-open-classification-mean">What does an open classification mean?</a></li><li><a href="#can-one-item-fall-below-the-common-limit">Can one item fall below the common limit?</a></li><li><a href="#could-two-items-share-a-source-of-error">Could two items share a source of error?</a></li><li><a href="#shared-error-in-one-pair-versus-all-25-items">Shared error in one pair versus all 25 items</a></li><li><a href="#when-is-the-error-model-compatible">When is the error model compatible?</a></li><li><a href="#which-edges-appear-in-the-graph">Which edges appear in the graph?</a></li><li><a href="#which-edges-disappear-or-fall-below-10">Which edges disappear or fall below .10?</a></li><li><a href="#reliability-profiles-and-the-lasso-penalty">Reliability profiles and the lasso penalty</a></li><li><a href="#an-edge-can-weaken-and-remain-selected">An edge can weaken and remain selected</a></li><li><a href="#saving-and-reproducing-results">Saving and reproducing results</a></li><li><a href="#reporting-a-sensitivity-analysis">Reporting a sensitivity analysis</a></li><li><a href="#examples-and-software">Examples and software</a></li></ol></details></nav>
+<p><strong>User Guide</strong> for version 1.0.0, based on netRel 0.9.0.</p>
+<p>How sensitive are the results of a network analysis to assumptions about measurement reliability?</p>
+<p>Alexandru Agache, TU Dortmund University. Contact <a href="mailto:alexandru.agache@tu-dortmund.de"><span>alexandru.agache@tu-dortmund.de</span></a>.</p>
+<p>The browser version uses four built-in examples. The ranges illustrate assumptions. Their suitability for a study depends on how each variable was measured. The local edition of the Explorer also accepts CSV and SPSS files and supported networks estimated in R.</p>
+<p>Page numbers refer to the <a href="guide-docs/User-Guide.pdf">illustrated User Guide</a>.</p>
+<h2 id="how-does-reliability-affect-a-partial-correlation">How does reliability affect a partial correlation?</h2>
+<p>The observed correlation between Memory and Reading is .35. How much of that association remains after controlling for Vocabulary? First, vary the assumed reliability of Vocabulary while holding the other two reliabilities fixed.</p>
+<h3 id="start-in-the-browser">Start in the browser</h3>
+<p>Open <strong>Network Reliability Explorer</strong> and select <strong>One item</strong>. All four examples run in the browser. You can save the results without installing R.</p>
+<p><a href="guide-docs/User-Guide.pdf#page=3">Illustration on page 3</a>. The circle marks the partial correlation between Memory and Reading at the current Vocabulary reliability.</p>
+<h3 id="memory-and-reading-after-controlling-for-vocabulary">Memory and Reading after controlling for Vocabulary</h3>
+<ol type="1">
+<li><p>Under <strong>Data source</strong>, use <strong>Figure 1 (3 scores)</strong>. Select <strong>Memory</strong> and <strong>Reading</strong> as the first and second items. Under <strong>Vary one item</strong>, select <strong>Vocabulary</strong>.</p></li>
+<li><p>Set the reliabilities of Memory and Reading to .80 and .90, respectively. Enter .70 for Vocabulary under <strong>Assumed reliability</strong>. Leave <strong>Independent errors</strong> selected.</p></li>
+<li><p>Read the partial correlation above the <strong>Memory–Reading</strong> plot. At .70 for Vocabulary, it is zero. Increase the assumed reliability of Vocabulary to .85. The partial correlation is now about +.11.</p></li>
+</ol>
+<p><strong>Why does the partial correlation change?</strong></p>
+<p>At .70, the linear association between Memory and Reading is fully accounted for by Vocabulary under the model. At .85, a positive association remains. The three observed correlations are identical in both analyses.</p>
+<h2 id="reading-the-curve">Reading the curve</h2>
+<p>The line shows how an <strong>edge weight</strong> (w) changes. Here, w is the partial correlation between two variables after controlling for all other variables in the network.</p>
+<h3 id="when-does-the-partial-correlation-change-sign">When does the partial correlation change sign?</h3>
+<p>In <strong>One item</strong>, vary the assumed reliability of Vocabulary (ρ) on the horizontal axis. The vertical axis shows the partial correlation between Memory and Reading. The table uses a magnitude threshold of τ = .10.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Vocabulary reliability</th>
+<th>Weight w</th>
+<th>Interpretation at τ = .10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.55</td>
+<td>−.237</td>
+<td>Negative, magnitude above .10</td>
+</tr>
+<tr>
+<td>.70</td>
+<td>.000</td>
+<td>No residual linear association</td>
+</tr>
+<tr>
+<td>.85</td>
+<td>+.110</td>
+<td>Positive, magnitude above .10</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>magnitude</strong> is the absolute value of the partial correlation, |w|. The threshold τ is the smallest magnitude of interest for your research question. At τ = .10, both −.10 and +.10 qualify. The Explorer uses unrounded weights. The default of .10 is illustrative.</p>
+<h3 id="what-changes-if-only-memory-reliability-varies">What changes if only Memory reliability varies?</h3>
+<p>With Vocabulary at .85 and Reading at .90, select <strong>Memory</strong> under <strong>Vary one item</strong>. Increase its reliability from .55 to .85. The weight decreases from +.153 to +.105 and remains positive.</p>
+<p><a href="guide-docs/User-Guide.pdf#page=4">Illustration on page 4</a>. Memory now varies. The highlighted point is the estimate at .55. The shaded band marks magnitudes below .10.</p>
+<p><strong>Why is the curve flat when Vocabulary is at .70?</strong></p>
+<p>At this setting, the residual covariance between Memory and Reading is zero. Changing the assumed reliability of Memory affects its residual variance. The partial correlation therefore remains zero.</p>
+<h2 id="what-does-a-small-margin-mean">What does a small margin mean?</h2>
+<p>In <strong>All items together</strong>, one reliability applies to every item. The 25-item example shows why the Explorer checks this assumption before estimating the network.</p>
+<h3 id="two-estimates-near-the-compatibility-boundary">Two estimates near the compatibility boundary</h3>
+<p>Choose <strong>BFI (25 items)</strong>, select <strong>All items together</strong> and set the pair to <strong>A5</strong> and <strong>C5</strong>. Select <strong>Independent errors</strong>. Compare .78 with .79 under <strong>Common reliability</strong>.</p>
+<p><a href="guide-docs/User-Guide.pdf#page=5">Illustration on page 5</a>. At ρ = .78 the partial correlation is −.439. Raising the common reliability to .79 gives −.224 for the same pair.</p>
+<h3 id="when-are-the-assumed-reliabilities-incompatible">When are the assumed reliabilities incompatible?</h3>
+<p>At lower reliabilities, less variance remains to account for the observed correlations. Below a certain point, the implied covariance matrix is no longer positive definite. The gray part of the plot marks incompatible settings. The check concerns the correlations in this sample.</p>
+<p>The <strong>margin</strong> is the smallest eigenvalue of the implied covariance matrix for standardized variables. At ρ = .78, it is about .008. Reducing all 25 reliabilities by .008 would bring the matrix close to singularity. At the boundary, the matrix has no inverse.</p>
+<p><strong>Interpreting the warning</strong></p>
+<p>The Explorer flags margins below .05. This is a practical reminder to examine nearby values. Here an increase of .01 in ρ nearly halves the magnitude of the partial correlation. No validated margin cutoff predicts such a change.</p>
+<h2 id="which-edges-reach-the-magnitude-threshold">Which edges reach the magnitude threshold?</h2>
+<p>Changing the assumed reliability of anger (N1) can affect the edge between irritation and mood swings because the partial correlation between them controls for anger.</p>
+<ol type="1">
+<li><p>Choose <strong>BFI (5 items)</strong> and <strong>One item</strong>. Turn on <strong>Compare networks across settings</strong>. This view has its own controls.</p></li>
+<li><p>Select <strong>Unregularized</strong> and vary <strong>N1</strong> from .76 to .95 in steps of .001. Set <strong>Other items</strong> to .85 and select <strong>Calculate profile</strong>.</p></li>
+<li><p>Compare <strong>N2–N3</strong> (irritation and mood swings) with <strong>N1–N5</strong> (anger and panic). Set the magnitude threshold to .10.</p></li>
+</ol>
+<p><a href="guide-docs/User-Guide.pdf#page=6">Illustration on page 6</a>. The two networks use the same node positions and line scale. The curves follow the two highlighted edges over 191 settings.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>N1 reliability</th>
+<th>N2–N3</th>
+<th>N1–N5</th>
+<th>Pairs reaching .10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.76</td>
+<td>+.087</td>
+<td>+.127</td>
+<td>6 of 10</td>
+</tr>
+<tr>
+<td>.80</td>
+<td>+.139</td>
+<td>+.113</td>
+<td>7 of 10</td>
+</tr>
+<tr>
+<td>.95</td>
+<td>+.249</td>
+<td>+.084</td>
+<td>6 of 10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Six edges reach .10 at each end of the range, but only five are the same. As the assumed reliability of anger increases, the irritation–mood swings edge rises above .10 and the anger–panic edge falls below it.</p>
+<h2 id="specifying-a-reliability-range-for-each-item">Specifying a reliability range for each item</h2>
+<p>In <strong>Item-specific ranges</strong>, each reliability can vary independently within its limits or remain fixed. The analysis covers every pair in the network.</p>
+<h3 id="varying-two-reliabilities-in-a-25-item-network">Varying two reliabilities in a 25-item network</h3>
+<p>Choose <strong>BFI (25 items)</strong> and <strong>Item-specific ranges</strong>. Set both shared limits to .90 and select <strong>Independent errors</strong>. Open <strong>Set values or ranges by item</strong>. The two methods below specify the same ranges.</p>
+<p><strong>One item at a time.</strong> Under <strong>Item</strong>, clear the current entry with Backspace. Search for <strong>N1</strong> or its wording. Choose <strong>Individual range</strong> and enter .70 and .90. Repeat for <strong>N2</strong>. The other 23 items remain fixed at .90.</p>
+<p><strong>Several items at once.</strong> Open <strong>Bulk edit and prefilled template</strong>. In <strong>Bulk edit</strong>, enter one line per item with its code, lower limit and upper limit separated by spaces.</p>
+<pre class="text"><code>N1 .70 .90
+N2 .70 .90</code></pre>
+<p><strong>Current plan by item</strong> shows the resulting settings for all 25 items. Match the codes exactly, including capitalization. For example, the first dataset uses <strong>Memory</strong> with a capital M. Text after # is a comment.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What happens when the shared limits change?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use shared range</td>
+<td>The item follows the new shared limits.</td>
+</tr>
+<tr>
+<td>Fixed value</td>
+<td>The reliability remains fixed. Equal lower and upper limits have the same effect.</td>
+</tr>
+<tr>
+<td>Individual range</td>
+<td>Both item limits remain fixed, even if they initially match the shared limits.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="restoring-the-shared-limits">Restoring the shared limits</h3>
+<p><strong>Reset to shared</strong> restores the shared limits for the selected item. In <strong>Bulk edit</strong>, delete the corresponding line or replace it with <strong>N2 shared</strong> for N2. Check the result in <strong>Current plan by item</strong>.</p>
+<p><strong>Which items will the Explorer assess?</strong></p>
+<p><strong>First item</strong> and <strong>Second item</strong> identify the pair shown in detail. All 25 items remain in the model, so the analysis covers 25 × 24 / 2 = 300 distinct node pairs.</p>
+<h2 id="which-reliability-values-are-compatible">Which reliability values are compatible?</h2>
+<p>Using the ranges on page 7, select N2 and set its lower limit to .78. The bands beside the slider show whether each value for N2 is compatible with none, some or all of the values for N1.</p>
+<p><a href="guide-docs/User-Guide.pdf#page=8">Illustration on page 8</a>. The bands apply to N2 with N1 between .70 and .90 and the other 23 items fixed at .90. The numbers are specific to this sample and this plan.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Band</th>
+<th>N2 slider</th>
+<th>When N1 can vary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>.001–.618</td>
+<td>No value in the N1 range is compatible.</td>
+</tr>
+<tr>
+<td>Some</td>
+<td>.619–.830</td>
+<td>Only part of the N1 range is compatible.</td>
+</tr>
+<tr>
+<td>All</td>
+<td>.831–.900</td>
+<td>Every value in the N1 range is compatible.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-check-the-ranges-jointly">Why check the ranges jointly?</h3>
+<p>At .78 for N2, only part of the range for N1 is compatible. To retain the entire N1 range from .70 to .90, the first compatible N2 value on the slider is .831. The slider advances in steps of .001, so the exact boundary may lie between two grid points.</p>
+<p>Return the lower limit for N2 to .70. <strong>Show one joint option</strong> displays another way to achieve compatibility. Raising both lower limits to .747 allows every combination in the revised ranges. The preview leaves your entries unchanged. Measurement evidence is still needed to justify the limits.</p>
+<p><strong>What determines a lower limit?</strong></p>
+<p>A common limit assumes equal reliability for all items. A limit for one item alone assumes perfect reliability for the others. A conditional limit uses the values or ranges specified for the other items.</p>
+<h2 id="reading-the-network-table">Reading the network table</h2>
+<p>The <strong>Network</strong> tab reports counts for each class. The <strong>Pairs</strong> tab identifies the node pairs in each class. A row labeled 2/3 means that two of the three possible node pairs belong to that class. A row labeled 0/3 means none do.</p>
+<h3 id="classifying-three-pairs-by-sign-and-magnitude">Classifying three pairs by sign and magnitude</h3>
+<p>In <strong>Figure 1 (3 scores)</strong>, choose <strong>Item-specific ranges</strong> and independent errors. Under <strong>Bulk edit and prefilled template</strong>, use the three lines below. Set τ to .10 and assess all three pairs.</p>
+<pre class="text"><code>Memory .55 .85
+Reading .50 .80
+Vocabulary .60 .85</code></pre>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>At τ = .10</th>
+<th>Pairs</th>
+<th>What the row means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed sign</td>
+<td>Always reaches</td>
+<td>2/3</td>
+<td>The sign is fixed and the magnitude is at least .10 throughout.</td>
+</tr>
+<tr>
+<td>Fixed sign</td>
+<td>Sometimes reaches</td>
+<td>0/3</td>
+<td>The sign is fixed. The magnitude reaches .10 for some settings only.</td>
+</tr>
+<tr>
+<td>Fixed sign</td>
+<td>Stays below</td>
+<td>0/3</td>
+<td>The sign is fixed. The magnitude is below .10.</td>
+</tr>
+<tr>
+<td>Both signs</td>
+<td>Neither sign reaches</td>
+<td>0/3</td>
+<td>Both signs occur. The magnitude is below .10.</td>
+</tr>
+<tr>
+<td>Both signs</td>
+<td>One sign reaches</td>
+<td>0/3</td>
+<td>The sign changes. Only one direction reaches a magnitude of .10.</td>
+</tr>
+<tr>
+<td>Both signs</td>
+<td>Both signs reach</td>
+<td>1/3</td>
+<td>The weight reaches at least +.10 in one setting and at most −.10 in another.</td>
+</tr>
+<tr>
+<td>Open</td>
+<td>Open</td>
+<td>0/3</td>
+<td>The search could not establish the joint class.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Select <strong>Table</strong> for counts or <strong>Plot</strong> for an overview. In <strong>Pairs</strong>, look up Memory and Reading. Their partial correlation can be positive or negative. Both partial correlations involving Vocabulary remain at or above +.10.</p>
+<p><strong>Why does “Magnitude alone” say “sometimes”?</strong></p>
+<p>For Memory and Reading, the partial correlation reaches both +.10 and −.10. As it changes sign, it passes through zero. Its magnitude therefore falls below .10 for some combinations of reliabilities.</p>
+<h2 id="what-does-an-open-classification-mean">What does an open classification mean?</h2>
+<p><strong>Open</strong> means the search could not fully classify a node pair. The results for sign and magnitude may still resolve part of the question.</p>
+<h3 id="inspecting-the-result-for-one-pair">Inspecting the result for one pair</h3>
+<p>In <strong>Pairs</strong>, filter by sign, class, item or direction. For a specific pair, enter the two item codes separated by a space. For full names, separate them with a comma. Expand the row to see the reason for an open result.</p>
+<p><strong>Compare thresholds</strong> lets you enter values such as .05 .10 .20 separated by spaces. Assess the ranges again, then switch between the calculated thresholds. <strong>+τ (includes both)</strong> includes pairs that can also reach the negative threshold. <strong>+τ only</strong> excludes those pairs.</p>
+<h3 id="what-does-the-graph-for-a-selected-pair-cover">What does the graph for a selected pair cover?</h3>
+<p>Under <strong>Selected pair</strong>, one curve varies all reliabilities together over the interval they share. The other varies one item with the others at their lower limits. If the ranges do not overlap, only the second path is available. The table summarizes the full region.</p>
+<h3 id="advanced-settings">Advanced settings</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automatic</td>
+<td>The Explorer selects the search method. At a corner, each reliability is at its lower or upper limit. Ten varying reliabilities give 1,024 corners.</td>
+</tr>
+<tr>
+<td>All relevant corners</td>
+<td>Checks the relevant corners if their number is within the limit of 1,024. The smallest magnitude can occur between corners.</td>
+</tr>
+<tr>
+<td>Adaptive</td>
+<td>Checks groups of corners together. A split divides a group according to the lower or upper limit of one conditioning item.</td>
+</tr>
+<tr>
+<td>Splits per edge</td>
+<td>The default permits up to 1,024 splits per pair. More splits can help if the search stopped at this limit.</td>
+</tr>
+<tr>
+<td>Target gap</td>
+<td>The requested precision for the largest absolute weight. Bounds of .2140 and .2148 differ by .0008 and meet a target of .001.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>If a classification remains open</strong></p>
+<p>Check budget_exhausted and stop_reason in the export. If the search reached its limit, increase <strong>Splits per edge</strong> and compare the bounds. If they stop improving, split one reliability range into two adjoining intervals. To conclude “always,” the result must hold in both. Report any unresolved cases.</p>
+<h2 id="can-one-item-fall-below-the-common-limit">Can one item fall below the common limit?</h2>
+<p>In the 35-item SPI network, assigning .80 to every item fails the compatibility check. A reliability of .70 for a single item can still be compatible if the other items are sufficiently reliable.</p>
+<h3 id="one-value-for-all-35-items">One value for all 35 items</h3>
+<p>Select <strong>SPI (35 items)</strong> and <strong>All items together</strong>. Under independent errors, .80 is below the compatibility boundary of about .80584. The first compatible value on the slider is .806. This boundary applies when all items have the same reliability.</p>
+<h3 id="one-item-at-70">One item at .70</h3>
+<p>In <strong>Item-specific ranges</strong>, set the shared limits to .822 and .950. Select <strong>q_253</strong> under <strong>Item</strong>. The bands show how compatibility depends on the other 34 reliabilities.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Value for q_253</th>
+<th>Implication for the other items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>.001–.489</td>
+<td>No combination is compatible.</td>
+</tr>
+<tr>
+<td>Some</td>
+<td>.490–.549</td>
+<td>Some combinations are compatible.</td>
+</tr>
+<tr>
+<td>All</td>
+<td>.550–.950</td>
+<td>All combinations are compatible.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Under <strong>Fixed value</strong>, enter .70 for q_253. The ranges are jointly compatible even though .70 falls below the common limit. The other items can each have a different reliability between .822 and .950.</p>
+<h3 id="how-many-pairs-have-a-fixed-sign">How many pairs have a fixed sign?</h3>
+<p>Choose <strong>Reset to shared</strong> for q_253 and clear any other overrides. All 35 items should again have limits of .822 and .950. Select <strong>Assess all 595 pairs</strong> with the default search settings. Of the 595 pairs, 427 have a fixed sign and 167 can take both signs. The sign of one pair remains unresolved. Filtering <strong>Pairs</strong> by q_253 returns 34 pairs.</p>
+<p><strong>Why the warning still appears</strong></p>
+<p>The margin at the lower limits is about .016. Examine how the edges of interest vary near those limits. A low margin alone cannot tell you which estimates will change appreciably.</p>
+<h2 id="could-two-items-share-a-source-of-error">Could two items share a source of error?</h2>
+<p>A recent event might affect how someone rates both anger and irritation. For a measure of an enduring trait, this temporary shift may count as measurement error. For a measure of current feelings, it may be part of the construct.</p>
+<h3 id="a-comparison-for-anger-and-irritation">A comparison for anger and irritation</h3>
+<ol type="1">
+<li><p>Choose <strong>BFI (5 items)</strong> and <strong>All items together</strong>. Select <strong>N1</strong> and <strong>N2</strong> and enter .85 for the common reliability. With <strong>Independent errors</strong>, the partial correlation is +.699.</p></li>
+<li><p>Open <strong>Step 3</strong>. Under <strong>Measurement errors</strong>, choose <strong>Shared error for selected items</strong>. Under <strong>Items sharing the influence</strong>, select N1 and N2 only. Choose <strong>Shared variance (%)</strong> and enter <strong>4</strong> in <strong>Value</strong>.</p></li>
+<li><p>The partial correlation decreases to +.615. Its sign remains positive. Under this model, shared measurement error accounts for part of the observed covariance between anger and irritation.</p></li>
+</ol>
+<h3 id="what-does-4-mean">What does 4% mean?</h3>
+<p>At a reliability of .85, measurement error accounts for 15% of each item’s observed variance. We assume that the same source contributes 4% of each item’s observed variance in the same direction. This leaves 11% of each item’s observed variance as item-specific error.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Assumption on the standardized scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared variance (%)</td>
+<td>A value of 4 assigns 4% of each selected item’s observed variance to one shared source. This implies an error covariance of .04.</td>
+</tr>
+<tr>
+<td>Error covariance (κ)</td>
+<td>A value of .04 fixes the covariance directly. The shared source may contribute different amounts of variance to the two items. Opposite coding can imply a negative covariance.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>When is Step 3 useful?</strong></p>
+<p>The Explorer assumes independent errors by default. A comparison is useful when the measurement procedure suggests a specific shared source. Its expected size and direction need a rationale. Changing views preserves the error model. Loading new data restores the default.</p>
+<h2 id="shared-error-in-one-pair-versus-all-25-items">Shared error in one pair versus all 25 items</h2>
+<p>A temporary mood might affect ratings of anger and irritation. A tendency to agree with statements could affect all 25 responses in their original coding. How much does the assumed source of error matter for the network?</p>
+<h3 id="comparing-four-error-models">Comparing four error models</h3>
+<p>Choose <strong>BFI (25 items)</strong> and <strong>Item-specific ranges</strong>. Clear any individual settings. Use .83 to .95 for every item and τ = .10. Start with <strong>Independent errors</strong>. Select <strong>Assess all 300 pairs</strong> for each model below.</p>
+<p>In <strong>Step 3</strong>, choose <strong>Shared error for selected items</strong> and select N1 and N2. Under <strong>Shared variance (%)</strong>, enter 4. For the last two rows, choose <strong>Shared error for every item, including controls</strong> and repeat the analysis with 2 and then 4.</p>
+<p>The ranges are hypothetical. We chose the lower limit of .83 after checking compatibility in this sample. The upper limit of .95 illustrates high reliability. Neither limit estimates item reliability.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Error model</th>
+<th>Always ≥ .10</th>
+<th>Sometimes ≥ .10</th>
+<th>Always &lt; .10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent errors</td>
+<td>63</td>
+<td>164</td>
+<td>73</td>
+</tr>
+<tr>
+<td>4% for N1 and N2 only</td>
+<td>63</td>
+<td>156</td>
+<td>81</td>
+</tr>
+<tr>
+<td>2% for all items</td>
+<td>63</td>
+<td>149</td>
+<td>88</td>
+</tr>
+<tr>
+<td>4% for all items</td>
+<td>76</td>
+<td>164</td>
+<td>60</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row classifies the same 300 node pairs by the magnitude of their unregularized partial correlation over the full reliability ranges. Relative to independent errors, 10 pairs change magnitude class when only N1 and N2 share error.</p>
+<h3 id="why-does-the-explorer-report-131-changes">Why does the Explorer report 131 changes?</h3>
+<p>With 4% shared across all 25 items, the Explorer counts <strong>131 pairs</strong> with a change in sign class, magnitude class or which sign reaches .10. Expand the comparison to see that <strong>96 pairs</strong> change magnitude class. A pair can change in more than one way.</p>
+<p><strong>Are the same 164 pairs in the middle column?</strong></p>
+<p>Only 118 pairs are in the “sometimes” class under both independent errors and 4% shared error across all items. The total stays at 164 because 46 pairs leave this class and 46 others enter it. <strong>Compare classifications</strong> shows these transitions.</p>
+<h2 id="when-is-the-error-model-compatible">When is the error model compatible?</h2>
+<p>The Explorer checks both ends of a reliability range. At the lower limits, enough variance must remain to account for the observed correlations. At the upper limits, the assumed shared error must fit within the available error variance.</p>
+<h3 id="why-can-4-fail-when-a-covariance-of-04-is-possible">Why can 4% fail when a covariance of .04 is possible?</h3>
+<p>In <strong>Figure 1 (3 scores)</strong>, choose <strong>One item</strong>. Set Memory to .98, Reading to .90 and Vocabulary to .70. In <strong>Step 3</strong>, choose <strong>Shared error for selected items</strong> and select Memory and Reading. Under <strong>Shared variance (%)</strong>, enter <strong>4</strong>.</p>
+<p>Only 2% of the observed variance in Memory is available for measurement error. A shared component of 4% exceeds that amount. For both items to share 4%, each reliability must be .96 or lower.</p>
+<p>Now select <strong>Error covariance (κ)</strong> and enter <strong>.04</strong>. The error variances of Memory and Reading are .02 and .10. A covariance of .04 implies an error correlation of about +.89. This is possible because the shared source can contribute different amounts of variance to the two items.</p>
+<h3 id="how-reliability-affects-the-implied-error-correlation">How reliability affects the implied error correlation</h3>
+<p>For comparison, suppose both items have the same reliability. The error correlation then equals the covariance divided by either item’s error variance.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reliability</th>
+<th>Error variance</th>
+<th>Covariance κ</th>
+<th>Error correlation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.83</td>
+<td>.17</td>
+<td>.04</td>
+<td>.235</td>
+</tr>
+<tr>
+<td>.95</td>
+<td>.05</td>
+<td>.04</td>
+<td>.800</td>
+</tr>
+</tbody>
+</table></div>
+<p>At .95, the same covariance implies a much stronger error correlation. If your hypothesis specifies a fixed error correlation, use the error_cor argument in netRel.</p>
+<p><strong>Reading “Matrix checks”</strong></p>
+<p>The implied covariance matrix must be positive definite. The Explorer requires its smallest eigenvalue to exceed .0000001 for inversion. The error covariance matrix must be positive semidefinite, so a zero eigenvalue is permissible.</p>
+<h2 id="which-edges-appear-in-the-graph">Which edges appear in the graph?</h2>
+<p><strong>Show network at this setting</strong> displays all nodes at one reliability profile. A profile specifies one reliability per node. After a range assessment, the initial graph uses each item’s lower limit.</p>
+<h3 id="reading-a-network">Reading a network</h3>
+<p>Solid lines show positive edges and red dashed lines show negative edges. A highlighted nonzero edge below the display threshold can remain visible as a dotted line. Under <strong>Display</strong>, change <strong>Node labels</strong>, <strong>Legend</strong> or <strong>Hide small weights</strong>. In the BFI examples, <strong>Color nodes by scale</strong> identifies the questionnaire scales. Open <strong>Item names and fitted values</strong> to match the codes to item wording.</p>
+<h3 id="is-an-edge-hidden-or-estimated-as-zero">Is an edge hidden or estimated as zero?</h3>
+<p>Use <strong>BFI (25 items)</strong>, <strong>Independent errors</strong> and <strong>Item-specific ranges</strong> from .83 to .95. Set τ to .10 and assess all 300 pairs. Select E4 and E5. Open <strong>Show network at this setting</strong>, then <strong>Regularized (EBICglasso)</strong>, <strong>Saved BFI 25 profiles</strong> and <strong>Observed input</strong>. Check that <strong>Hide small weights</strong> is selected.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Observed result</th>
+<th>What it means for the 300 pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>112 selected</td>
+<td>The regularized estimator gives 112 pairs a nonzero weight. The remaining 188 receive exactly zero.</td>
+</tr>
+<tr>
+<td>39 reach .10</td>
+<td>Of the 112 selected edges, 39 have an absolute weight of at least .10 and 73 fall below .10.</td>
+</tr>
+<tr>
+<td>72 hidden</td>
+<td>With the filter on, the highlighted E4–E5 edge remains visible. The other 72 small selected edges are hidden.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The display filter leaves all estimated weights and counts unchanged. For example, the E4–E5 weight is about +.015. Even if a rounded label shows zero, selection depends on the stored value. <strong>Full precision</strong> displays that value.</p>
+<p><strong>Two sets of profiles</strong></p>
+<p>The saved network selector offers the observed input and 500 uniform draws. The separate overview on page 16 adds 500 random corners and two common settings. Check the denominator before comparing counts.</p>
+<h2 id="which-edges-disappear-or-fall-below-10">Which edges disappear or fall below .10?</h2>
+<p>Panel A shows the network estimated from the observed correlations. Panel B starts with all 112 selected edges. Panel C starts with the 39 of those edges whose magnitude is at least .10.</p>
+<p>In <strong>BFI (25 items)</strong>, assess .83 to .95 for all items with independent errors and τ = .10. Open <strong>Regularized networks across reliability profiles</strong>. Choose <strong>1,002 combined</strong>, <strong>Held fixed</strong> and <strong>Networks</strong>.</p>
+<p><a href="guide-docs/User-Guide.pdf#page=16">Illustration on page 16</a>. Bold lines in A mark weights with |w| ≥ .10. In B and C, thicker, darker lines indicate more profiles with the stated change. All panels use the same node positions.</p>
+<h3 id="how-to-interpret-the-two-counts-of-12">How to interpret the two counts of 12</h3>
+<p><strong>B. Set to zero.</strong> Of the 112 reference edges, 12 have a weight of zero in some profiles. The other 100 remain selected throughout. “Always 0” means that no reference edge is absent from all profiles. The weight for irritation–panic (N2–N5) is zero in 869 of 1,002 profiles.</p>
+<p><strong>C. Below .10.</strong> Of the 39 reference edges that reach .10 in magnitude, 12 fall below it in some profiles. The other 27 always reach .10. Anger–panic (N1–N5) remains selected in all 1,002 profiles and falls below .10 in 194.</p>
+<p><strong>Do the two groups overlap?</strong></p>
+<p>The two groups of 12 are distinct here. In other data, a reference edge with a magnitude of at least .10 that falls to zero would appear in both panels. <strong>Counts for all 300 pairs</strong> also includes 16 previously absent edges selected at least once and 172 absent throughout.</p>
+<h2 id="reliability-profiles-and-the-lasso-penalty">Reliability profiles and the lasso penalty</h2>
+<p>Each profile assigns a reliability to each of the 25 items. The data from the same 300 participants enter every analysis. The profile counts depend on how the reliabilities were chosen.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Profiles</th>
+<th>How the 1,002 profiles were formed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500 uniform draws</td>
+<td>Each item independently receives a value drawn uniformly between .83 and .95.</td>
+</tr>
+<tr>
+<td>500 random corners</td>
+<td>Each item independently receives either .83 or .95 with equal probability.</td>
+</tr>
+<tr>
+<td>2 common settings</td>
+<td>All items receive .83 in one profile and .95 in the other.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The reference network uses the observed correlations, equivalent here to assuming perfect reliability for every item. It is separate from the 1,002 profiles. Select <strong>500 uniform draws</strong> to examine the effect of profile selection. The resulting proportions describe those profiles and do not estimate population probabilities.</p>
+<h3 id="should-the-penalty-remain-fixed">Should the penalty remain fixed?</h3>
+<p>Graphical lasso shrinks estimated associations and can set edge weights to zero. The penalty parameter λ controls shrinkage. <strong>Held fixed</strong> uses the value selected by the extended Bayesian information criterion (EBIC) for the observed network. This isolates the effect of changing the assumed reliabilities.</p>
+<p><strong>Reselected by EBIC</strong> allows λ to vary across profiles. Differences can reflect both the reliability assumptions and the choice of penalty. This comparison is exploratory. The BFI example uses γ = .50.</p>
+<h3 id="comparing-two-rules-for-one-edge">Comparing two rules for one edge</h3>
+<p>In <strong>BFI (25 items)</strong>, choose <strong>One item</strong> and <strong>Compare networks across settings</strong>. Select <strong>Graphical lasso</strong> and vary N1. Set <strong>Other items</strong> to .95, <strong>Change to</strong> to .70 and <strong>Step size</strong> to .001. Select <strong>Calculate profile</strong>, choose N2–N3 as the <strong>Focal pair</strong> and select <strong>Compare both rules</strong>.</p>
+<p><strong>When is the edge selected?</strong></p>
+<p>Reading the 251 settings from low to high reliability, N2–N3 first has a nonzero weight at .714 with fixed λ and .720 with reselection. Its magnitude first reaches .10 at .825 and .823, respectively.</p>
+<h2 id="an-edge-can-weaken-and-remain-selected">An edge can weaken and remain selected</h2>
+<p>Does the partial correlation between two extraversion items, E1 and E2, still reach .10 in magnitude if the model allows shared measurement error? We can compare the same 1,002 profiles under two error models.</p>
+<h3 id="comparing-edge-weights-at-a-fixed-penalty">Comparing edge weights at a fixed penalty</h3>
+<ol type="1">
+<li><p>Return to <strong>BFI (25 items)</strong> and <strong>Item-specific ranges</strong>. Use .83 to .95 for every item and τ = .10. In <strong>Step 3</strong>, choose <strong>Shared error for every item, including controls</strong> and enter 4 under <strong>Shared variance (%)</strong>. Assess all 300 pairs.</p></li>
+<li><p>Open <strong>Regularized networks across reliability profiles</strong>. Choose <strong>1,002 combined</strong> and <strong>Fit shared error model</strong>. Both penalty rules are calculated together. This can take several minutes.</p></li>
+<li><p>Choose <strong>Held fixed</strong> and <strong>Show changes from independent errors</strong>. Open <strong>Counts for all 300 pairs</strong> and look for E1–E2. The comparison uses the same n = 300 throughout.</p></li>
+</ol>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Error assumption</th>
+<th>Selected</th>
+<th>Reaches .10</th>
+<th>Weight range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent errors</td>
+<td>1,002 of 1,002</td>
+<td>1,002 of 1,002</td>
+<td>+.181 to +.257</td>
+</tr>
+<tr>
+<td>4% for all 25 items</td>
+<td>1,002 of 1,002</td>
+<td>34 of 1,002</td>
+<td>+.042 to +.111</td>
+</tr>
+</tbody>
+</table></div>
+<p>E1–E2 remains positive and selected in every profile under both models. Yet with shared error, even the largest weight is smaller than the smallest weight under independent errors. The choice of error model changes how often the magnitude reaches .10, despite identical selection counts.</p>
+<h3 id="would-the-same-happen-with-only-two-affected-items">Would the same happen with only two affected items?</h3>
+<p>When the 4% component applies only to anger and irritation (N1 and N2), E1–E2 reaches .10 in all 1,002 profiles at the same fixed penalty. The result depends on which items are assumed to share error.</p>
+<p><strong>What do the counts describe?</strong></p>
+<p>With 4% shared error across all items, 60 of 300 pairs change selection class and 34 others change magnitude class. These counts describe the 1,002 profiles examined. The unregularized analysis on page 13 covers the full reliability ranges.</p>
+<h2 id="saving-and-reproducing-results">Saving and reproducing results</h2>
+<p>To reproduce a result, save the settings and the corresponding estimates together. The download depends on whether you analyzed one setting, a grid of values or a set of reliability profiles.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Files and results</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R code and download</td>
+<td>The current analysis. A displayed network adds its plot, node positions and weights. With an active Pairs filter, the CSV includes matches from every page.</td>
+</tr>
+<tr>
+<td>Download profile</td>
+<td>The grid comparison from One item. The export includes the plot, grid, estimated weights, exclusions and corresponding R script.</td>
+</tr>
+<tr>
+<td>Download overview</td>
+<td>The 25-item regularized overview for the chosen penalty rule. Download each rule separately to retain both. The ZIP includes the figure and the full pair table.</td>
+</tr>
+<tr>
+<td>Session record</td>
+<td>Select <strong>Record current analysis</strong> after each analysis you wish to document. <strong>Download record</strong> saves a CSV with one row per item for each entry.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="which-changes-require-a-new-analysis">Which changes require a new analysis?</h3>
+<p>Repeat the range assessment after changing the data, error model, ranges, thresholds or search settings. With several thresholds, the error model comparison uses the first one.</p>
+<p>For a profile, recalculate after changing the item that varies, the other reliabilities, the estimator or the grid. Selecting another pair on a completed grid reuses the fitted networks.</p>
+<h3 id="how-long-are-session-records-available">How long are session records available?</h3>
+<p>The session record lasts until you clear it or end the session. Moving a slider alone does not save a result. Before closing the Explorer, download the session record to document the settings and the analysis ZIP to reproduce the estimates.</p>
+<p><strong>Reproducing the analysis in R</strong></p>
+<p>You can inspect the downloaded tables and figures without R. To run the scripts, extract the ZIP and use netRel 0.9.0 with the R packages listed in the script. The session record alone does not contain the analysis code.</p>
+<h2 id="reporting-a-sensitivity-analysis">Reporting a sensitivity analysis</h2>
+<p>Which conclusions depend on the assumed reliabilities or the error model? Report these separately from the sampling uncertainty of the estimates.</p>
+<h3 id="example-of-a-results-paragraph">Example of a results paragraph</h3>
+<p>“For 25 personality items (n = 300), we compared 1,002 reliability profiles with values from .83 to .95. We held the graphical lasso penalty at the value selected by EBIC for the observed network. The E1–E2 edge remained positive and selected in every profile. Its magnitude reached .10 in all 1,002 profiles under independent errors and in 34 when a shared source accounted for 4% of each item’s variance.”</p>
+<p>The shared source was hypothetical. In a substantive study, the report would explain why this source, the ranges and the threshold were relevant.</p>
+<h3 id="how-does-sampling-variability-affect-the-results">How does sampling variability affect the results?</h3>
+<p>The Explorer holds the sample correlations fixed. In Application A of the tutorial listed on page 21, we used <strong>bootstrapping</strong> for the five-item network. In R, we resampled participants with replacement and ran netrel_sensitivity() on each of 1,000 correlation matrices. We assumed independent errors and reliabilities of .76 to .95 for N1 and N2 and .65 to .90 for N3 to N5.</p>
+<p>The partial correlation of panic with mood swings was at least +.10 throughout the ranges in 529 bootstrap samples. For panic and feeling blue, the count was 506. At least one edge met the criterion in 860 samples, but both did so in only 175. Which edge met the criterion varied across samples.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Analysis</th>
+<th>Function in netRel 0.9.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reliability profiles</td>
+<td>netrel_regularized() compares edge selection and weights across the specified profiles.</td>
+</tr>
+<tr>
+<td>Edge weight precision</td>
+<td>netrel_boot() estimates 95% bootstrap percentile intervals for edge weights at specified reliabilities.</td>
+</tr>
+<tr>
+<td>Edge selection</td>
+<td>netrel_selection() compares selection frequencies across profiles and across bootstrap samples at one common reliability. Both analyses assume independent errors and reselect λ by EBIC.</td>
+</tr>
+<tr>
+<td>Centrality stability</td>
+<td>netrel_stability() estimates the correlation stability (CS) coefficient by subsampling participants without replacement.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which evidence would help most?</strong></p>
+<p>If a conclusion depends mainly on one item’s reliability, look for evidence on that item in a comparable population. If it depends on shared error, identify a feature of the measurement procedure that could explain the covariance.</p>
+<h2 id="examples-and-software">Examples and software</h2>
+<p>The four examples use the same workflow. Specify the measurement assumptions, examine how they affect the network estimates and report which conclusions hold across the settings examined.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data source</th>
+<th>Sample</th>
+<th>Pairs</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figure 1 (3 scores)</td>
+<td>Illustrative</td>
+<td>3</td>
+<td>Memory and Reading, p. 3</td>
+</tr>
+<tr>
+<td>BFI (5 items)</td>
+<td>N = 2,694</td>
+<td>10</td>
+<td>Anger and panic, p. 6</td>
+</tr>
+<tr>
+<td>BFI (25 items)</td>
+<td>n = 300</td>
+<td>300</td>
+<td>Ranges, p. 7. Networks, p. 16</td>
+</tr>
+<tr>
+<td>SPI (35 items)</td>
+<td>N = 4,000</td>
+<td>595</td>
+<td>Compatibility, p. 11</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the illustrative matrix, the correlations are .35 for Memory and Reading, .49 for Memory and Vocabulary and .50 for Reading and Vocabulary.</p>
+<p>The Big Five examples use the bfi data from the R package psych. The five-item analysis includes all 2,694 respondents with complete data on the neuroticism items. Of 2,436 respondents with complete data on all 25 items, 300 form the network subsample and 2,136 form the calibration sample. The SPI example uses columns 11 to 45 of psychTools::spi.</p>
+<h3 id="software">Software</h3>
+<p>Agache, A. (2026). <strong>Network Reliability Explorer</strong> (Version 1.0.0) [Shiny application and user guide].</p>
+<p>Agache, A. (2026). <strong>netRel: Sensitivity of Psychological Networks to Measurement Reliability</strong> (Version 0.9.0) [R package].</p>
+<h3 id="further-reading">Further reading</h3>
+<p>Agache, A. (2026). <em>How sensitive are psychological network analyses to assumptions about reliability? A tutorial with netRel</em> [Manuscript in preparation]. TU Dortmund University.</p>
+<p>Markus, K. A. (2010). Questions about networks, measurement, and causation. Behavioral and Brain Sciences, 33, 164–165. <a href="https://doi.org/10.1017/S0140525X10000658"><span>https://doi.org/10.1017/S0140525X10000658</span></a></p>
+<p><strong>Questions about the Explorer</strong></p>
+<p>Alexandru Agache, TU Dortmund University. Contact <strong><a href="mailto:alexandru.agache@tu-dortmund.de"><span>alexandru.agache@tu-dortmund.de</span></a></strong>. When reporting a problem, include the view, example and settings. Please omit personal data.</p>
+</main></body></html>

@@ -1,0 +1,15 @@
+.plot-quantity{font-size:.91rem;line-height:1.35;font-weight:600;color:#3e6073;margin-bottom:.3rem}
+#replay_code pre{white-space:pre;overflow-x:auto;max-height:24rem}
+#replay_code {min-width:0}
+#sample_info em{font-weight:500}
+@media(max-width:670px){.focal .title-row{flex-wrap:wrap}.response{min-width:0}}
+
+.scope-line{color:#2c5366;font-size:14px;line-height:1.45;border-left:3px solid #28758d;padding:.24em .85em;margin:.2rem 0 .4rem}
+.estimate-status{display:flex;flex-wrap:wrap;gap:.12rem 1.1rem;align-items:baseline;color:#2c5366;font-size:15px;line-height:1.5;margin:.2rem 0 .35rem}
+.precise{font-size:14px;margin:.15rem 0 .4rem;overflow-wrap:anywhere}
+.precise summary {font-weight:500;cursor:pointer}
+.gray-key{color:#4b6172}
+#session_record .record-actions {display:flex;gap:.8rem;flex-wrap:wrap;align-items:baseline}
+#session_record .btn{font-size:14px}
+#session_record .shiny-text-output {display:inline}
+

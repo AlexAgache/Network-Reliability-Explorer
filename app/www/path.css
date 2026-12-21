@@ -1,0 +1,15 @@
+#path_controls .form-control {font-size:14px}
+#path_controls .path-positions {display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:12px}
+#path_controls .path-positions button {padding:3px 7px;font-size:13px;border:1px solid #b5cdd1;color:var(--accent);background:white;border-radius:4px}
+#path_run {margin:10px 0 2px}
+#path_results {min-width:0}
+#path_results .scope-line {margin-bottom:10px}
+#path_results .scroll {overflow:auto}
+#path_results .path-image {overflow-x:auto;margin-top:8px}
+#path_picture {height:auto!important;min-width:565px}
+#path_picture img {display:block;width:100%;height:auto}
+#path_results pre {font-size:13px;overflow-x:auto;max-height:25rem;white-space:pre}
+#path_results #path_checks {margin:8px 0}
+#path_results.recalculating,.shiny-busy #path_results {visibility:hidden}
+#path_results .pending {margin-top:12px}
+@media (max-width:820px) {#path_controls .form-control {font-size:16px}}

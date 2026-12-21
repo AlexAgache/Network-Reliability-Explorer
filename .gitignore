@@ -1,0 +1,13 @@
+.DS_Store
+._*
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+*.Rcheck/
+*.Rcheck
+*.Rout
+*.log
+*.swp
+*~

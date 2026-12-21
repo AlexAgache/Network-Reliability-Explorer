@@ -1,0 +1,12 @@
+#error_step { margin: .85rem 0 1rem; padding:.7rem 0; border-top: 1px solid #d5e0e5; border-bottom: 1px solid #d5e0e5; }
+#error_step > summary { font-weight:600; color:#17394d; line-height:1.45; }
+#error_step > .hint { margin:.6rem 0 .9rem }
+.shared-check { padding: .8rem 1rem; border-left: 3px solid #266953; background: #f0f8f6; margin-bottom:.6rem; font-size: .92em; line-height:1.44; }
+.shared-check.near {border-color:#ad651f; background:#fff6e6}
+.shared-check.fail {border-color:#af3441; background:#fff1f1}
+.shared-check p {margin:.45rem 0}
+.error-pair { color:#284758; font-size:.92em; background:#eef4f7; border-radius:5px; padding:.65rem .85rem; margin:.6rem 0; }
+.shared-scroll { overflow:auto; max-height:285px; }
+.shared-scroll .compat-table td { min-width:8rem; }
+.shared-compare { padding:.85rem 1rem; background:#f4f8fa; border-radius:6px; margin-bottom:1rem }
+.shared-compare summary {font-weight:600}
