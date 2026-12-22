@@ -1,4 +1,4 @@
-# launch.R enables data import on a local loopback connection only.
+# The hosted application always uses the four built-in examples.
 library(shiny)
 source("english.R", local = TRUE)
 source("analysis.R", local = TRUE)
@@ -22,7 +22,8 @@ check_candidate()
 guide_pdf_file <- file.path(getwd(), "docs", "User-Guide.pdf")
 if (file.exists(guide_pdf_file))
   shiny::addResourcePath("guide-docs", dirname(guide_pdf_file))
-local_import <- isTRUE(getOption("netrel.local", FALSE))
+# Keep the server-side upload block active even if a startup profile enables local import.
+local_import <- FALSE
 data_names <- c("Figure 1 (3 scores)" = "figure", "BFI (25 items)" = "bfi25", "BFI (5 items)" = "bfi5",
                 "SPI (35 items)" = "spi", "Load your own data…" = "custom")
 if (!local_import) data_names <- data_names[data_names != "custom"]
@@ -71,7 +72,8 @@ ui <- fluidPage(
   tags$main(class = "frame", translate = "no",
     div(class = "opening",
       h1("How sensitive is your network to assumptions about measurement reliability?"),
-      p("The observed bivariate correlations stay fixed as assumed reliabilities change.")),
+      p("The observed bivariate correlations stay fixed as assumed reliabilities change."),
+      p(strong("Examples only. "), "Enter analysis settings here. Keep participant data and identifiers out of all fields.")),
     div(class = "desk",
       tags$aside(
         panel(
