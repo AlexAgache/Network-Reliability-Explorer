@@ -1,9 +1,13 @@
 cff-version: 1.2.0
-message: "Please cite this software and its User Guide when reporting results."
+message: "Please cite Network Reliability Explorer 1.0.0 using the version-specific Zenodo DOI. The README gives the APA 7 reference."
 type: software
 title: Network Reliability Explorer
-version: 1.0.0
+version: "1.0.0"
+date-released: "2026-12-22"
 license: GPL-2.0-or-later
+repository-code: "https://github.com/AlexAgache/Network-Reliability-Explorer"
+url: "https://github.com/AlexAgache/Network-Reliability-Explorer"
+doi: "10.5281/zenodo.25518947"
 authors:
   - family-names: Agache
     given-names: Alexandru
