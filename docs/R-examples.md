@@ -225,3 +225,7 @@ options(netRel.explorer_input = fit)
 In the local app, under **Load your own data…**, choose **Use network from R**. The Explorer checks that netRel can reproduce the original network and recover the Pearson matrix for one common sample. At least four participants are required, with more participants than scores. The new fits start from the original correlations. The examples-only configuration offers the built-in datasets.
 
 A standard custom export includes the aggregate matrix (`correlations.csv`) and the name key (`name-key.tsv`). Original variable names, labels and display names can also occur in the data stored in `reproduce.R`. Review the entire archive before sharing. **Download profile** separately saves the coded aggregate Pearson matrix and sample size without the original names or labels. Retain the mapping between codes and score names. After stopping the app, `options(netRel.explorer_input = NULL)` clears the setting.
+
+## R package citation
+
+Agache, A. (2026). *netRel: Sensitivity of psychological networks to measurement reliability* (Version 0.9.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25506969](https://doi.org/10.5281/zenodo.25506969)

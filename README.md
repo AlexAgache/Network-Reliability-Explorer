@@ -135,7 +135,9 @@ The record stays in session memory until you click **Clear record** or the sessi
 
 Agache, A. (2026). *Network Reliability Explorer* (Version 1.0.0) [Shiny application and user guide].
 
-Agache, A. (2026). *netRel: Sensitivity of Psychological Networks to Measurement Reliability* (Version 0.9.0) [R package]. Run `citation("netRel")` in R for the installed version. The [package archive](package/netRel_0.9.0.tar.gz) includes its citation, notices and GPL (≥ 2) license.
+Agache, A. (2026). *netRel: Sensitivity of psychological networks to measurement reliability* (Version 0.9.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25506969](https://doi.org/10.5281/zenodo.25506969)
+
+The [bundled R package](package/netRel_0.9.0.tar.gz) matches the [netRel 0.9.0 release](https://github.com/AlexAgache/netRel/releases/tag/v0.9.0). It includes the original notices and GPL (≥ 2) license.
 
 Contact [Alexandru Agache, TU Dortmund University](mailto:alex.agache@gmail.com).
 

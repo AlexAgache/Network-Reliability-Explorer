@@ -486,7 +486,7 @@ The Big Five examples use the bfi data from the R package psych. The five-item a
 
 Agache, A. (2026). **Network Reliability Explorer** (Version 1.0.0) [Shiny application and user guide].
 
-Agache, A. (2026). **netRel: Sensitivity of Psychological Networks to Measurement Reliability** (Version 0.9.0) [R package].
+Agache, A. (2026). *netRel: Sensitivity of psychological networks to measurement reliability* (Version 0.9.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25506969](https://doi.org/10.5281/zenodo.25506969)
 
 ### Further reading
 

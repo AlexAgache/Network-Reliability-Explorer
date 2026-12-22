@@ -285,6 +285,7 @@ resource_panel <- function(file = file.path("data", "links.csv")) {
   guide <- !is.na(urls) & urls == "User-Guide.html" & entries$label == "User Guide"
   contact <- !is.na(urls) & urls == "mailto:alex.agache@gmail.com" & entries$label == "Explorer contact"
   active <- guide | contact | (!is.na(urls) & grepl("^https://[a-zA-Z0-9.-]+/[^[:space:]]*$", urls))
+  package <- which(active & entries$label == "R package")
   rows <- lapply(which(!guide), function(i) {
     label <- entries$reference[i]
     value <- if (active[i])
@@ -300,6 +301,14 @@ resource_panel <- function(file = file.path("data", "links.csv")) {
     tags$details(class = "resources",
       tags$summary("Package, code and preprint"),
       tags$dl(rows),
+      if (length(package) == 1L) {
+        doi <- urls[package]
+        tags$p(class = "package-citation",
+          "Agache, A. (2026). ",
+          tags$em("netRel: Sensitivity of psychological networks to measurement reliability"),
+          " (Version 0.9.0) [Computer software]. Zenodo. ",
+          tags$a(href = doi, target = "_blank", rel = "noopener noreferrer", doi))
+      },
       if (any(!active & entries$label != "Preprint"))
         hint("Use the matching package archive and the tutorial supplied with the study.")))
 }

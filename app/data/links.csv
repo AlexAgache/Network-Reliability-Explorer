@@ -1,7 +1,7 @@
 label,reference,url
 User Guide,User Guide,User-Guide.html
-R package,netRel 0.9.0,
-Package source,netRel_0.9.0.tar.gz,
+R package,netRel 0.9.0,https://doi.org/10.5281/zenodo.25506969
+Package source,netRel_0.9.0.tar.gz,https://github.com/AlexAgache/netRel/releases/download/v0.9.0/netRel_0.9.0.tar.gz
 Tutorial code,netRel-Tutorial.R,
 Explorer files,Network-Reliability-Explorer-v1.0.0.zip,
 Preprint,Read the preprint,

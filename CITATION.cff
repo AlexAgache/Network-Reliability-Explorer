@@ -9,3 +9,17 @@ authors:
     given-names: Alexandru
     affiliation: TU Dortmund University
     email: alex.agache@gmail.com
+    orcid: "https://orcid.org/0000-0001-7868-528X"
+references:
+  - type: software
+    title: "netRel: Sensitivity of psychological networks to measurement reliability"
+    authors:
+      - family-names: Agache
+        given-names: Alexandru
+        orcid: "https://orcid.org/0000-0001-7868-528X"
+    version: "0.9.0"
+    date-released: "2026-12-21"
+    publisher:
+      name: Zenodo
+    repository-code: "https://github.com/AlexAgache/netRel"
+    doi: "10.5281/zenodo.25506969"
