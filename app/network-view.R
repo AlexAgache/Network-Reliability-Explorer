@@ -403,11 +403,24 @@ network_server <- function(input, output, session, answer, fresh, choices, netwo
   for (id in c("network_saved", "network_multiple", "network_can_fit", "network_ready"))
     outputOptions(output, id, suspendWhenHidden = FALSE)
   output$network_readout <- renderUI(network_readout(state()))
+  # Shiny opens the PNG device before it evaluates the plotting expression.
+  # Wait for usable dimensions when the panel opens or changes size.
+  plot_dimension <- function(size) {
+    req(is.numeric(size), length(size) == 1L, is.finite(size), size >= 1)
+    ratio <- session$clientData$pixelratio
+    if (!is.null(ratio))
+      req(is.numeric(ratio), length(ratio) == 1L, is.finite(ratio), size * ratio >= 1)
+    size
+  }
   output$network_plot <- renderPlot({
     view <- state()$plot
     req(!is.null(view))
     plot(view)
-  }, res = 90, execOnResize = TRUE, alt = "Fitted partial correlations. See the signed value and item key.")
+  },
+    width = function() plot_dimension(session$clientData$output_network_plot_width),
+    height = function() plot_dimension(session$clientData$output_network_plot_height),
+    res = 90, execOnResize = TRUE,
+    alt = "Fitted partial correlations. See the signed value and item key.")
   output$network_key <- renderUI({
     view <- state()$plot
     if (!is.null(view)) network_item_key(view)
