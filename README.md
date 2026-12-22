@@ -1,5 +1,7 @@
 # Network Reliability Explorer 1.0.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25518946.svg)](https://doi.org/10.5281/zenodo.25518946)
+
 This branch runs four examples on Posit Connect Cloud with [netRel 0.9.0](https://doi.org/10.5281/zenodo.25506969). Change the reliability assumptions to see which associations keep their sign and how their estimated weights change.
 
 **[User Guide (PDF)](docs/User-Guide.pdf)** · [Text version](User-Guide.md)
@@ -39,7 +41,7 @@ See the [Posit Shiny guide](https://docs.posit.co/connect-cloud/how-to/r/shiny-r
 
 ## Software citations
 
-Agache, A. (2026). *Network Reliability Explorer* (Version 1.0.0) [Shiny application and user guide].
+Agache, A. (2026). *Network Reliability Explorer* (Version 1.0.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25518947](https://doi.org/10.5281/zenodo.25518947)
 
 Agache, A. (2026). *netRel: Sensitivity of psychological networks to measurement reliability* (Version 0.9.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25506969](https://doi.org/10.5281/zenodo.25506969)
 
